@@ -1,0 +1,29 @@
+{
+  "last_sync": "2026-05-04",
+  "sources_checked": 6,
+  "changes_applied": [
+    {
+      "source": "garrytan/gstack",
+      "pr": "https://github.com/garrytan/gstack/pull/1313",
+      "target_skill": "eng-review/SKILL.md",
+      "description": "Hardened 5 STOP gates (Step 0 + 4 review sections) with: tool_use-not-prose reminder, named blocked next steps, anti-rationalization clause. Added 'obvious fix still needs approval' to Architecture gate. Updated completion summary Step 0 line and added Lake Score metric."
+    }
+  ],
+  "changes_deferred": [
+    {
+      "source": "garrytan/gstack",
+      "pr": "https://github.com/garrytan/gstack/pull/1233",
+      "description": "browser-skills runtime v1 — adds domain skill pattern (hackernews-frontpage/SKILL.md) and new browse binary capabilities (53 files, mainly TypeScript source). No changes to browse/SKILL.md.tmpl. Deferred: browse SKILL.md may need a separate pass to document any new commands exposed by the binary update; requires judgment on scope."
+    },
+    {
+      "source": "addyosmani/agent-skills",
+      "pr": "https://github.com/addyosmani/agent-skills/pull/101",
+      "description": "Fix JSON escaping in session-start hook (jq --arg). Hook infrastructure change, not skill content. Dropped."
+    },
+    {
+      "source": "anthropics/skills",
+      "pr": "https://github.com/anthropics/skills/pull/1081",
+      "description": "Remove non-existent 'purpose' field from Files API examples. API documentation fix, no skill content change. Dropped."
+    }
+  ]
+}
