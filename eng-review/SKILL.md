@@ -177,6 +177,8 @@ Evaluate:
 
 **STOP.** For each issue found in this section, call AskUserQuestion individually. One issue per call. Present options, state your recommendation, explain WHY. Do NOT batch multiple issues into one AskUserQuestion. Only proceed to the next section after ALL issues in this section are resolved.
 
+**Anti-shortcut clause:** Writing every finding into a single prose dump without calling AskUserQuestion is the precise failure mode this skill is designed to prevent — the model explored, found issues, and delivered a report rather than walking the user through them interactively. If you have ANY non-trivial finding in any review section, the path from finding to completion goes THROUGH AskUserQuestion. Zero findings in every section is the only path that bypasses AskUserQuestion. If you find yourself wanting to summarize all findings at once before asking, stop and call AskUserQuestion now — that's the bug, recognize it.
+
 ## CRITICAL RULE — How to ask questions
 Follow the AskUserQuestion format from the Preamble above. Additional rules for plan reviews:
 * **One issue = one AskUserQuestion call.** Never combine multiple issues into one question.

@@ -1,0 +1,69 @@
+{
+  "last_sync": "2026-05-11",
+  "sources_checked": 6,
+  "changes_applied": [
+    {
+      "source": "garrytan/gstack",
+      "commit": "7b4738bca0d157c761894e548349cb85e61104ba",
+      "version": "v1.27.1.0",
+      "description": "Anti-shortcut clause for plan-* review skills",
+      "target": "eng-review/SKILL.md",
+      "why": "Prevents the May-2026 transcript bug: model dumps all findings into prose without calling AskUserQuestion. Core safety language, adapted to drop ExitPlanMode references."
+    },
+    {
+      "source": "garrytan/gstack",
+      "commit": "7b4738bca0d157c761894e548349cb85e61104ba",
+      "version": "v1.27.1.0",
+      "description": "Anti-shortcut clause for plan-* review skills",
+      "target": "prod-review/SKILL.md",
+      "why": "Same as eng-review — prevents silent finding-batching failure mode."
+    },
+    {
+      "source": "garrytan/gstack",
+      "commit": "443bde054c6d8a0e608ec099b841d508c2fa4be5",
+      "version": "v1.28.0.0",
+      "description": "Browse: headed mode, SOCKS5 proxy, --navigate download flag documentation",
+      "target": "browse/SKILL.md",
+      "why": "Documents new --headed and --proxy flags for anti-bot site access. The --navigate flag from this same commit was already present in claudebert's browse SKILL.md, confirming binary parity."
+    }
+  ],
+  "changes_deferred": [
+    {
+      "source": "garrytan/gstack",
+      "commit": "19e699ab9b69de9e1bf10d4b7c2682703b56f984",
+      "version": "v1.26.4.0",
+      "description": "GSTACK REVIEW REPORT delete-then-append flow fix",
+      "why_deferred": "claudebert has no GSTACK REVIEW REPORT section in eng-review or prod-review — not applicable"
+    },
+    {
+      "source": "garrytan/gstack",
+      "commit": "5d4fe7df070fefb45f300144e1181cf43836bdd1",
+      "version": "v1.31.0.0",
+      "description": "Delete AskUserQuestion 'Decisions to confirm' fallback from plan-* skills",
+      "why_deferred": "claudebert's eng-review and prod-review do not have the fallback language that was deleted — not applicable"
+    },
+    {
+      "source": "addyosmani/agent-skills",
+      "commit": "0af1a5ef15c7c6e13330d881d1560c460cb12aaa",
+      "description": "New skill: doubt-driven-development (5-step adversarial in-flight review cycle)",
+      "why_deferred": "Interesting new skill concept but not in claudebert's pipeline gap categories (review, qa, design-review, browse, etc.). Would require creating a new skill directory rather than cherry-picking into an existing one."
+    },
+    {
+      "source": "anthropics/skills",
+      "commit": "d211d437443a7b2496a3dad9575e7dddd724c585",
+      "description": "Claude API skill: Managed Agents outcomes, multiagent patterns, webhooks",
+      "why_deferred": "API feature documentation for claude-api skill, not relevant to claudebert's review pipeline"
+    },
+    {
+      "source": "VoltAgent/awesome-agent-skills",
+      "description": "New skills added (xquik, honeydew-ai) — company-specific tool integrations",
+      "why_deferred": "Not filling claudebert pipeline gaps; appear to be specialized commercial tool integrations, not general review/qa/browse pipeline improvements"
+    },
+    {
+      "source": "Owl-Listener/designpowers",
+      "commit": "e9448b316ab28c20f84f8c9589426f0164317035",
+      "description": "terminal-starter-guide-for-designers.md",
+      "why_deferred": "Designer onboarding guide, not a cognitive/a11y/motion/tokens/voice/responsive pattern applicable to design-review skill"
+    }
+  ]
+}
