@@ -73,7 +73,7 @@ Walk through the spec section by section (the format below), getting sign-off on
 
 ### Step 5 — Write the spec to a file and commit it
 
-Write to `docs/specs/<YYYY-MM-DD>-<feature-slug>.md` (or wherever the repo keeps specs — check first). Commit it on a feature branch.
+First find where this repo already keeps specs — look for an existing `specs/`, `docs/specs/`, `docs/design/`, `rfcs/`, or similar directory and match whatever convention is already there (including any subdirectory grouping and filename pattern). A spec dropped in the wrong place is a spec nobody finds. Only fall back to creating `docs/specs/<YYYY-MM-DD>-<feature-slug>.md` if the repo has no existing convention. Then commit it on a feature branch.
 
 ### Step 6 — Hand off
 
