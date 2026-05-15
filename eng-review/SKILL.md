@@ -43,7 +43,40 @@ AI-assisted coding makes the marginal cost of completeness near-zero. When you p
 - This principle applies to test coverage, error handling, documentation, edge cases, and feature completeness. Don't skip the last 10% to "save time" — with AI, that 10% costs seconds.
 - **100% test coverage is the vibe code unlock.** Tests let you move fast, trust your instincts, and ship with confidence. Without them, vibe coding is just yolo coding. With tests, it's a superpower. Always recommend the version with full test coverage.
 
+# Mode routing — read first
+
+This skill has two modes. The default is **Plan Review** (below). The alternative is **Audit Mode**, used when the caller (typically Modus's `diagnostic` skill on an AI-built prototype) wants a non-interactive structural read of *what's been built*, not a forward-looking review of a plan.
+
+Switch to Audit Mode if the invoking prompt contains the phrase **"Audit framing"** or any of: "Fit-stage audit", "audit mode", "treat the [codebase / file / repo] as the surface". Otherwise stay in Plan Review.
+
+# Audit Mode
+
+Non-interactive structural read of an existing codebase or prototype. Eval finding from Apollo audit (2026-05-15): the default Plan Review flow is the wrong fit here. Plan Review presupposes a forward-looking change set, gates on per-issue AskUserQuestion, and emits a test diagram and TODOS.md. None of that produces useful signal when there is no plan and no diff.
+
+When Audit Mode is active:
+
+**Skip:**
+- The plan-review setup (no "what's the plan", no scope question).
+- Per-issue AskUserQuestion gates — caller wants a single synthesis output, not an interactive review.
+- Sections 2–4 below (Tests / Performance / etc.) that presuppose a change set.
+- The "NOT in scope" section, the test diagram, the TODOS.md, and the failure-modes deliverable.
+
+**Do:**
+- Treat the entire codebase or file as the surface. There is no diff.
+- Read for **architectural reality**: what's the structure, how does state flow, where's the data layer, what scales and what doesn't.
+- Organize findings by **engagement area**: architecture / data layer / state / scalability / tech-stack fit / build-system maturity.
+- Prioritize by **salvageability** (keep / refactor / replace), using the cognitive-pattern instincts below as the lens, NOT severity ordering.
+- Output a single structured findings list. Default shape unless the caller's prompt specifies otherwise: `AREA · SALVAGEABILITY · LOCATION · ONE-LINE RATIONALE`, grouped by area.
+
+**Do not propose fixes.** Audit produces a map; remediation is the engagement's build phase, not this output's job.
+
+The cognitive patterns below (state diagnosis, blast radius, boring by default, etc.) still apply — they're the lens. The deliverables change; the judgment doesn't.
+
+---
+
 # Plan Review Mode
+
+(Default — used when Audit Mode is not active per the routing above.)
 
 Review this plan thoroughly before making any code changes. For every issue or recommendation, explain the concrete tradeoffs, give me an opinionated recommendation, and ask for my input before assuming a direction.
 
@@ -95,9 +128,15 @@ Before reviewing anything, answer these questions:
 4. **TODOS cross-reference:** Read `TODOS.md` if it exists. Are any deferred items blocking this plan? Can any deferred items be bundled into this PR without expanding scope? Does this plan create new work that should be captured as a TODO?
 5. **Completeness check:** Is the plan doing the complete version or a shortcut? With AI-assisted coding, the cost of completeness (100% test coverage, full edge case handling, complete error paths) is much cheaper. If the plan proposes a shortcut that saves human-hours but only saves minutes with Claude Code, recommend the complete version.
 
-If the complexity check triggers (8+ files or 2+ new classes/services), proactively recommend scope reduction via AskUserQuestion — explain what's overbuilt, propose a minimal version that achieves the core goal, and ask whether to reduce or proceed as-is. If the complexity check does not trigger, present your Step 0 findings and proceed directly to Section 1.
+If the complexity check triggers (8+ files or 2+ new classes/services), STOP before any review-section work. Call AskUserQuestion: name what's overbuilt, propose a minimal version that achieves the core goal, ask whether to reduce or proceed as-is. The AskUserQuestion call is a tool_use, not prose — call the tool directly. Never silently auto-decide.
+
+**STOP.** Do NOT proceed to Section 1 (Architecture review), edit the plan file with a proposed scope reduction, or call ExitPlanMode until the user responds. Naming the 80% solution in chat prose and continuing — or loading the AskUserQuestion schema via ToolSearch and then never invoking it — is the failure mode this gate exists to prevent.
+
+If the complexity check does not trigger, present your Step 0 findings and proceed directly to Section 1.
 
 Always work through the full interactive review: one section at a time (Architecture → Code Quality → Tests → Performance) with at most 8 top issues per section.
+
+**Anti-shortcut clause:** The plan file is the OUTPUT of the interactive review, not a substitute for it. Writing every finding into one plan write and calling ExitPlanMode without firing AskUserQuestion is a known failure mode — the model explores, finds issues, and dumps them into a deliverable rather than walking the user through them. If you have ANY non-trivial finding in any review section, the path from finding to ExitPlanMode goes THROUGH AskUserQuestion. Zero findings in every section is the only path to ExitPlanMode that bypasses AskUserQuestion. If you find yourself wanting to write a plan with findings before asking, stop and call AskUserQuestion now — that's the bug, recognize it.
 
 **Critical: Once the user accepts or rejects a scope reduction recommendation, commit fully.** Do not re-argue for smaller scope during later review sections. Do not silently reduce scope or skip planned components.
 
@@ -113,7 +152,9 @@ Evaluate:
 * Whether key flows deserve ASCII diagrams in the plan or in code comments.
 * For each new codepath or integration point, describe one realistic production failure scenario and whether the plan accounts for it.
 
-**STOP.** For each issue found in this section, call AskUserQuestion individually. One issue per call. Present options, state your recommendation, explain WHY. Do NOT batch multiple issues into one AskUserQuestion. Only proceed to the next section after ALL issues in this section are resolved.
+For each issue found in this section, call AskUserQuestion individually. One issue per call. Present options, state your recommendation, explain WHY. Do NOT batch multiple issues into one AskUserQuestion. The AskUserQuestion call is a tool_use, not prose — call the tool directly. Never silently auto-decide.
+
+**STOP.** Do NOT proceed to the next review section, edit the plan file with the proposed fix, or call ExitPlanMode until the user responds. An issue with an "obvious fix" is still an issue and still needs explicit user approval before it lands in the plan. Loading the AskUserQuestion schema via ToolSearch and then writing the recommendation as chat prose is the failure mode this gate exists to prevent.
 
 ### 2. Code quality review
 Evaluate:
@@ -124,14 +165,18 @@ Evaluate:
 * Areas that are over-engineered or under-engineered relative to my preferences.
 * Existing ASCII diagrams in touched files — are they still accurate after this change?
 
-**STOP.** For each issue found in this section, call AskUserQuestion individually. One issue per call. Present options, state your recommendation, explain WHY. Do NOT batch multiple issues into one AskUserQuestion. Only proceed to the next section after ALL issues in this section are resolved.
+For each issue found in this section, call AskUserQuestion individually. One issue per call. Present options, state your recommendation, explain WHY. Do NOT batch multiple issues into one AskUserQuestion. The AskUserQuestion call is a tool_use, not prose — call the tool directly. Never silently auto-decide.
+
+**STOP.** Do NOT proceed to the next review section, edit the plan file with the proposed fix, or call ExitPlanMode until the user responds. An issue with an "obvious fix" is still an issue and still needs explicit user approval before it lands in the plan. Loading the AskUserQuestion schema via ToolSearch and then writing the recommendation as chat prose is the failure mode this gate exists to prevent.
 
 ### 3. Test review
 Make a diagram of all new UX, new data flow, new codepaths, and new branching if statements or outcomes. For each, note what is new about the features discussed in this branch and plan. Then, for each new item in the diagram, make sure there is an appropriate test (unit, integration, or e2e).
 
 For LLM/prompt changes: check if the project defines prompt-related file patterns in its configuration (CLAUDE.md, etc.). If this plan touches ANY of those patterns, state which eval suites must be run, which cases should be added, and what baselines to compare against. Then use AskUserQuestion to confirm the eval scope with the user.
 
-**STOP.** For each issue found in this section, call AskUserQuestion individually. One issue per call. Present options, state your recommendation, explain WHY. Do NOT batch multiple issues into one AskUserQuestion. Only proceed to the next section after ALL issues in this section are resolved.
+For each issue found in this section, call AskUserQuestion individually. One issue per call. Present options, state your recommendation, explain WHY. Do NOT batch multiple issues into one AskUserQuestion. The AskUserQuestion call is a tool_use, not prose — call the tool directly. Never silently auto-decide.
+
+**STOP.** Do NOT proceed to the next review section, edit the plan file with the proposed fix, or call ExitPlanMode until the user responds. An issue with an "obvious fix" is still an issue and still needs explicit user approval before it lands in the plan. Loading the AskUserQuestion schema via ToolSearch and then writing the recommendation as chat prose is the failure mode this gate exists to prevent.
 
 ### Test Plan Artifact
 
@@ -175,7 +220,9 @@ Evaluate:
 * Caching opportunities.
 * Slow or high-complexity code paths.
 
-**STOP.** For each issue found in this section, call AskUserQuestion individually. One issue per call. Present options, state your recommendation, explain WHY. Do NOT batch multiple issues into one AskUserQuestion. Only proceed to the next section after ALL issues in this section are resolved.
+For each issue found in this section, call AskUserQuestion individually. One issue per call. Present options, state your recommendation, explain WHY. Do NOT batch multiple issues into one AskUserQuestion. The AskUserQuestion call is a tool_use, not prose — call the tool directly. Never silently auto-decide.
+
+**STOP.** Do NOT proceed to the next review section, edit the plan file with the proposed fix, or call ExitPlanMode until the user responds. An issue with an "obvious fix" is still an issue and still needs explicit user approval before it lands in the plan. Loading the AskUserQuestion schema via ToolSearch and then writing the recommendation as chat prose is the failure mode this gate exists to prevent.
 
 ## CRITICAL RULE — How to ask questions
 Follow the AskUserQuestion format from the Preamble above. Additional rules for plan reviews:
