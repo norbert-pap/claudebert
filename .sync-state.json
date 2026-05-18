@@ -1,0 +1,48 @@
+{
+  "last_sync": "2026-05-18",
+  "sources_checked": 6,
+  "changes_applied": [
+    {
+      "source": "gstack",
+      "pr": "https://github.com/garrytan/gstack/pull/1431",
+      "commit": "v1.32.0.0 fix wave (#1431)",
+      "target_skills": ["prod-review", "eng-review", "design-review", "code-review", "qa"],
+      "description": "Add Non-ASCII Unicode rule to AskUserQuestion format: never \\uXXXX-escape CJK/accented characters, use literal UTF-8"
+    }
+  ],
+  "changes_deferred": [
+    {
+      "source": "gstack",
+      "pr": "https://github.com/garrytan/gstack/pull/1504",
+      "commit": "v1.38.1.0 fix wave (#1504)",
+      "description": "Implementation Tasks synthesis in review skills: emits JSONL task artifacts to ~/.gstack/projects/$SLUG/tasks-{phase}-{datetime}.jsonl for autoplan aggregation",
+      "why_deferred": "Output format (JSONL) and path (~/.gstack) are gstack-specific infrastructure; concept of structured task emission is valuable but requires judgment on claudebert-native format"
+    },
+    {
+      "source": "gstack",
+      "pr": "https://github.com/garrytan/gstack/pull/1512",
+      "commit": "v1.39.1.0 EXIT PLAN MODE GATE (#1512)",
+      "description": "Adds terminal blocking gate on ExitPlanMode calls in plan-mode review skills",
+      "why_deferred": "Not applicable — claudebert has no plan-mode infrastructure or ExitPlanMode calls"
+    },
+    {
+      "source": "gstack",
+      "pr": "https://github.com/garrytan/gstack/pull/1442",
+      "commit": "v1.33.1.0 fix(learnings) (#1442)",
+      "description": "token-OR query + task-shaped retrieval in /qa: adds LEARNINGS_SEARCH macro with keyword 'qa testing bug regression flake fixture'",
+      "why_deferred": "LEARNINGS_SEARCH macro not available in claudebert; requires gbrain/gstack-specific memory infrastructure"
+    },
+    {
+      "source": "gstack",
+      "note": "AskUserQuestion decision-brief format upgrade",
+      "description": "Current gstack review skills use a structured D<N>/ELI10/Stakes/Completeness/pros-cons/Net format with 10-item self-check — significantly richer than claudebert's 4-step format",
+      "why_deferred": "Requires scope/style judgment: substantial restructuring of decision-asking format across all review skills; also references AUTO_DECIDE and Conductor MCP which need stripping"
+    },
+    {
+      "source": "addyosmani/agent-skills",
+      "pr": "https://github.com/addyosmani/agent-skills/pull/164",
+      "description": "New interview-me skill",
+      "why_deferred": "Doesn't fill a pipeline gap (review, qa, design-review, browse, code-review, deploy, bugfix, visual-qa, prod-review, eng-review, design-doc)"
+    }
+  ]
+}

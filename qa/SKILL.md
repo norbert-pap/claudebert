@@ -31,6 +31,7 @@ echo "BRANCH: $_BRANCH"
 2. **Simplify:** Explain the problem in plain English a smart 16-year-old could follow. No raw function names, no internal jargon, no implementation details. Use concrete examples and analogies. Say what it DOES, not what it's called.
 3. **Recommend:** `RECOMMENDATION: Choose [X] because [one-line reason]`
 4. **Options:** Lettered options: `A) ... B) ... C) ...`
+5. **Unicode:** Write non-ASCII characters (CJK, accented text) as literal UTF-8 — never as `\uXXXX` escape sequences. The tool pipe is UTF-8-native; manual escaping introduces wrong characters.
 
 Assume the user hasn't looked at this window in 20 minutes and doesn't have the code open. If you'd need to read the source to understand your own explanation, it's too complex.
 
