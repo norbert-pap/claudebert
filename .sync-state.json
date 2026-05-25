@@ -1,0 +1,54 @@
+{
+  "last_sync": "2026-05-25",
+  "sources_checked": 6,
+  "changes_applied": [
+    {
+      "source": "gstack",
+      "repo": "garrytan/gstack",
+      "pr": 1642,
+      "pr_url": "https://github.com/garrytan/gstack/pull/1642",
+      "target_skill": "code-review",
+      "description": "Pre-emit verification gate: every finding must quote the specific motivating code line (file:line + verbatim text) before being promoted to the report. Unverified findings downgraded to Nit/FYI. Includes framework-meta nudge for ORM/metaclass symbols."
+    },
+    {
+      "source": "gstack",
+      "repo": "garrytan/gstack",
+      "pr": 1642,
+      "pr_url": "https://github.com/garrytan/gstack/pull/1642",
+      "target_skill": "eng-review",
+      "description": "Pre-emit verification gate ported from plan-eng-review upstream: same code-quotation requirement before surfacing any finding via AskUserQuestion. Unverified findings dropped silently."
+    }
+  ],
+  "changes_deferred": [
+    {
+      "source": "anthropic-skills",
+      "repo": "anthropics/skills",
+      "pr": 1164,
+      "pr_url": "https://github.com/anthropics/skills/pull/1164",
+      "description": "claude-api skill updates: self-hosted sandbox docs, EnvironmentWorker, mid-session config update via sessions.update(), new managed-agents-self-hosted-sandboxes.md. No mapping in claudebert pipeline — requires creating a new claude-api skill.",
+      "reason": "claudebert has no claude-api skill; creating one is out of scope for a cherry-pick sync"
+    },
+    {
+      "source": "gstack",
+      "repo": "garrytan/gstack",
+      "pr": 1678,
+      "pr_url": "https://github.com/garrytan/gstack/pull/1678",
+      "description": "v1.44.0.0 long-lived sidebar: PTY keepalive, session/token separation, ring-buffer scrollback replay, watchdog, --supervise CLI flag. Pure gstack infrastructure — no SKILL.md changes.",
+      "reason": "No skill content changed; gstack-internal PTY server architecture"
+    },
+    {
+      "source": "gstack",
+      "repo": "garrytan/gstack",
+      "pr": 1645,
+      "pr_url": "https://github.com/garrytan/gstack/pull/1645",
+      "description": "v1.43.3.0 fix(browse): headed-mode idle timer + onDisconnect BrowserManager fix for embedders. browse/src/server.ts bug fix only — no SKILL.md changes.",
+      "reason": "No skill content changed; implementation-level browse server bug fix"
+    },
+    {
+      "source": "awesome-agent-skills",
+      "repo": "VoltAgent/awesome-agent-skills",
+      "description": "New additions: digital-marketing-pro, career-ops, dembrandt-skills (repo: 22,976 stars, above threshold). None fill claudebert pipeline gaps.",
+      "reason": "No overlap with claudebert skills (review, qa, design-review, browse, code-review, eng-review, prod-review, design-doc)"
+    }
+  ]
+}
