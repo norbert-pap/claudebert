@@ -1,0 +1,31 @@
+{
+  "last_sync": "2026-06-08",
+  "sources_checked": 6,
+  "changes_applied": [],
+  "changes_deferred": [
+    {
+      "source": "agent-skills",
+      "repo": "addyosmani/agent-skills",
+      "pr": 219,
+      "title": "Strengthen security skills: threat modeling, SSRF, supply chain & AI/LLM",
+      "target_skill": "code-review or new security skill",
+      "why_deferred": "Requires judgment about placement — content could enrich prod-review Section 3 (Security & Threat Model) or become a new standalone security skill; not a clean drop-in replacement"
+    },
+    {
+      "source": "anthropic-skills",
+      "repo": "anthropics/skills",
+      "commit": "c30d329",
+      "title": "Update claude-api skill: auth, cloud providers, Managed Agents fixes, SDK coverage",
+      "target_skill": "none (no claude-api skill in claudebert)",
+      "why_deferred": "No matching skill in claudebert; informational about SDK auth, Managed Agents networking fix, model deprecations (Sonnet 4 / Opus 4)"
+    },
+    {
+      "source": "gstack",
+      "repo": "garrytan/gstack",
+      "commits": ["v1.56.0.0", "v1.56.1.0", "v1.57.0.0", "v1.57.2.0", "v1.57.3.0"],
+      "title": "Token-reduction Phase B + carve-guard system + AUQ prose fallback + ship PR-title fix",
+      "target_skill": "prod-review, eng-review, design-review (indirectly affected by carve)",
+      "why_deferred": "All 5 commits are gstack-internal infrastructure: carve mechanism splits SKILL.md into skeleton+sections (claudebert uses flat files), AUQ prose fallback for tool failures, ship PR-title version rule restore — no review methodology content changed"
+    }
+  ]
+}
