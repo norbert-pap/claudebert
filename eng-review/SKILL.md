@@ -243,4 +243,9 @@ Check the git log for this branch. If there are prior commits suggesting a previ
 * After each review section, pause and ask for feedback before moving on.
 
 ## Unresolved decisions
-If the user does not respond to an AskUserQuestion or interrupts to move on, note which decisions were left unresolved. At the end of the review, list these as "Unresolved decisions that may bite you later" — never silently default to an option.
+
+**Mandatory — always the final output.** End every review with exactly one of:
+- `NO UNRESOLVED DECISIONS` — if every AskUserQuestion was settled before moving on
+- A `**UNRESOLVED DECISIONS:**` block — one bullet per open item: what the decision was and what breaks if it is not resolved before implementation starts
+
+Never silently default to an option. This sentinel must appear even if all decisions were clean.

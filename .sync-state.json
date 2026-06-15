@@ -1,0 +1,40 @@
+{
+  "last_sync": "2026-06-15",
+  "sources_checked": 6,
+  "changes_applied": [
+    {
+      "source": "gstack",
+      "pr": "https://github.com/garrytan/gstack/pull/1916",
+      "target_skills": ["eng-review/SKILL.md", "prod-review/SKILL.md", "code-review/SKILL.md"],
+      "summary": "Mandatory unresolved-decisions sentinel: review reports must always end with NO UNRESOLVED DECISIONS or a **UNRESOLVED DECISIONS:** bullet block. Previously conditional (only when user interrupted); now always present."
+    }
+  ],
+  "changes_deferred": [
+    {
+      "source": "gstack",
+      "pr": "https://github.com/garrytan/gstack/pull/1966",
+      "summary": "Cross-model adversarial review (Codex outside-voice) default-on. Not portable — requires OpenAI Codex auth that claudebert doesn't integrate."
+    },
+    {
+      "source": "gstack",
+      "pr": "https://github.com/garrytan/gstack/pull/1929",
+      "summary": "browse js/eval --out render-to-file flag. Can't cherry-pick without confirming claudebert's browse binary supports the flag."
+    },
+    {
+      "source": "gstack",
+      "pr": "https://github.com/garrytan/gstack/pull/1912",
+      "summary": "Rename Boil the Lake → Boil the Ocean (shorter, punchier framing). Deferred: gstack's version is more concise but loses the vibe-code-unlock and 100% coverage specifics that are useful in claudebert."
+    },
+    {
+      "source": "anthropic-skills",
+      "pr": "https://github.com/anthropics/skills/pull/1293",
+      "summary": "Update frontend-design skill. That skill generates UI; claudebert's design-review reviews existing UI — different purpose, not a direct port."
+    },
+    {
+      "source": "awesome-agent-skills",
+      "repo": "https://github.com/GanyuanRan/Aegis",
+      "stars": 523,
+      "summary": "Aegis (523★): architecture-aware coding — baseline-first, evidence-verified, drift-checked. High-signal methodology but would require a new skill file, not a cherry-pick to existing skills."
+    }
+  ]
+}
