@@ -605,7 +605,12 @@ List every ASCII diagram in files this plan touches. Still accurate?
 ```
 
 ### Unresolved Decisions
-If any AskUserQuestion goes unanswered, note it here. Never silently default.
+
+**Mandatory — always the final output.** End every review with exactly one of:
+- `NO UNRESOLVED DECISIONS` — if every AskUserQuestion was settled before moving on
+- A `**UNRESOLVED DECISIONS:**` block — one bullet per open item: what the decision was and what breaks if it is not resolved before implementation starts
+
+Never silently default to an option. This sentinel must appear even if all sections were clean.
 
 ## Formatting Rules
 * NUMBER issues (1, 2, 3...) and LETTERS for options (A, B, C...).

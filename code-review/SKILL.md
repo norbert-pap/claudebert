@@ -278,6 +278,10 @@ Nits:
 Axes checked: Correctness, Readability, Architecture, Security, Performance.
 ```
 
+**Mandatory — always the final output line.** After the summary, end with exactly one of:
+- `NO UNRESOLVED DECISIONS` — if every ASK item was handled (user chose fix or skip)
+- A `**UNRESOLVED DECISIONS:**` block — one bullet per item the user interrupted or did not answer, with what the decision was and what breaks if left unresolved
+
 #### If OUTPUT_MODE=pr
 
 Post a comment on the PR using `gh`:
@@ -330,6 +334,8 @@ If no issues found:
 ### Code review
 
 No issues found. Checked across five axes: Correctness, Readability, Architecture, Security, Performance.
+
+NO UNRESOLVED DECISIONS
 
 Generated with claudebert/code-review
 ```
