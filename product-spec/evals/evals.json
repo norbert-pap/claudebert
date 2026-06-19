@@ -1,0 +1,64 @@
+{
+  "skill_name": "product-spec",
+  "notes": "Runs are autonomous: subagents are told to make reasonable assumptions wherever the skill would normally ask the user a clarifying question, record those as decisions, and produce the final committed spec. This evaluates the spec artifact (format, concreteness, diagrams, decisions log) rather than the live Q&A flow, which the user judges qualitatively.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "bulk-reassign-time-entries",
+      "prompt": "ok so in this repo i want a panel where i can select a bunch of time entries and bulk-reassign them to a different project. needs to handle the case where some of the selected entries are locked / already invoiced. spec this out",
+      "expected_output": "A committed product handoff spec at docs/specs/<date>-bulk-reassign-time-entries.md (or repo's spec location) following the 8-section format, with concrete code pointers to real files in the whoworked monorepo, at least one mermaid diagram, an edge-cases table covering locked/invoiced entries, and a populated decisions log.",
+      "files": [],
+      "assertions": [
+        "Follows the exact 8-section handoff-spec format",
+        "Has the Status / Date / Initiative / Owner header line",
+        "Contains at least one mermaid diagram",
+        "Has both required diagrams (lifecycle + processing flow)",
+        "Decisions log has at least 3 logged decisions",
+        "Cites at least 3 concrete real file paths that exist in the repo",
+        "Edge cases section contains a table",
+        "Big picture explicitly states Non-goals",
+        "No process meta-commentary leaked into the spec",
+        "Edge cases address locked / invoiced entries"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "review-approve-flow",
+      "prompt": "turn this into a handoff spec: a review-and-approve flow for flagged time entries. an analyst flags an entry, a lead reviews it, it either gets approved or bounced back to the analyst with a note. should be buildable by an engineer without another meeting.",
+      "expected_output": "A committed 8-section product handoff spec with a mermaid state machine for the flag/review/approve/bounce lifecycle plus a state reference table, concrete code pointers to real files, UI intent covering empty/loading/error states, and a decisions log.",
+      "files": [],
+      "assertions": [
+        "Follows the exact 8-section handoff-spec format",
+        "Has the Status / Date / Initiative / Owner header line",
+        "Contains at least one mermaid diagram",
+        "Has both required diagrams (lifecycle + processing flow)",
+        "Decisions log has at least 3 logged decisions",
+        "Cites at least 3 concrete real file paths that exist in the repo",
+        "Edge cases section contains a table",
+        "Big picture explicitly states Non-goals",
+        "No process meta-commentary leaked into the spec",
+        "Includes a mermaid state machine for the review lifecycle",
+        "Lifecycle section has a state reference table"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "csv-export-button",
+      "prompt": "write a product spec for adding a CSV export button to the time entries table",
+      "expected_output": "A committed 8-section product handoff spec that stays scope-disciplined: it should NOT manufacture fake architectural forks for a simple feature, should name concrete real files to extend, should mark obvious decisions as obvious rather than presenting fake 2-3 option choices, and should list deferred scope (e.g. async export for large datasets) in follow-ups.",
+      "files": [],
+      "assertions": [
+        "Follows the exact 8-section handoff-spec format",
+        "Has the Status / Date / Initiative / Owner header line",
+        "Contains at least one mermaid diagram",
+        "Has both required diagrams (lifecycle + processing flow)",
+        "Decisions log has at least 3 logged decisions",
+        "Cites at least 3 concrete real file paths that exist in the repo",
+        "Edge cases section contains a table",
+        "Big picture explicitly states Non-goals",
+        "No process meta-commentary leaked into the spec",
+        "Follow-ups names explicitly deferred scope"
+      ]
+    }
+  ]
+}
