@@ -22,6 +22,20 @@ _BRANCH=$(git branch --show-current 2>/dev/null || echo "unknown")
 echo "BRANCH: $_BRANCH"
 ```
 
+## Scope Gate (first — before any repo exploration)
+
+Before ANY `git diff`, `Read`, `Grep`, `Glob`, or further `Bash` call — your VERY FIRST tool call after the preamble must be **AskUserQuestion** to confirm the review target. Do not explore the repo or read any files before the user answers.
+
+Re-ground: You invoked `/eng-review` on branch `$_BRANCH`. Before reading anything, confirm what to review.
+Simplify: Without knowing what plan or change to focus on, I'd be guessing and might review the wrong thing. A quick confirmation prevents a wasted pass.
+RECOMMENDATION: Choose A if you're on a feature branch with uncommitted changes or an open plan.
+
+A) **This branch** — review the plan and changes on `$_BRANCH`
+B) **Describe your plan** — you'll explain what you want to build
+C) **Existing plan document** — you'll point me to a file (PLAN.md, design doc, etc.)
+
+Reply with A, B, or C.
+
 ## AskUserQuestion Format
 
 **ALWAYS follow this structure for every AskUserQuestion call:**

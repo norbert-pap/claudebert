@@ -1,0 +1,42 @@
+{
+  "last_sync": "2026-06-22",
+  "sources_checked": 6,
+  "changes_applied": [
+    {
+      "source": "gstack",
+      "upstream_ref": "commit/9fd03fae — v1.58.4.0 (PR #2077)",
+      "upstream_url": "https://github.com/garrytan/gstack/commit/9fd03fae9e74f5daa7a138366aca8f86c7367c5c",
+      "target_skill": "eng-review",
+      "mapped_from": "plan-eng-review",
+      "what": "Add ask-first scope gate: VERY FIRST tool call must be AskUserQuestion to confirm review target before any git/Read/Grep/Glob/Bash exploration",
+      "why": "Without the gate, cold invocation of /eng-review dives straight into repo exploration before knowing what to review, wasting the first pass on the wrong thing"
+    }
+  ],
+  "changes_deferred": [
+    {
+      "source": "agent-skills",
+      "upstream_ref": "PR #302 — fix(code-review): align severity labels with the defined taxonomy",
+      "upstream_url": "https://github.com/addyosmani/agent-skills/pull/302",
+      "what": "Aligns Multi-Model Review prompt labels (Critical/Important/Suggestion) and verification checklist to match taxonomy (Critical/Required/Optional/Nit)",
+      "why_deferred": "Claudebert's code-review uses a different 4-level taxonomy (Critical/High/Nit/FYI) that is internally consistent; addyosmani's fix applies only to their 5-level taxonomy. No inconsistency found in claudebert's skill."
+    },
+    {
+      "source": "gstack",
+      "upstream_ref": "commit/9fd03fae — v1.58.4.0 (PR #2077) — plan-design-review scope gate",
+      "what": "Same ask-first scope gate applied to plan-design-review (→ design-review in claudebert)",
+      "why_deferred": "Claudebert's design-review already has a comprehensive Step 0 (Detect Input) that auto-detects Figma URLs, live URLs, feature branches, and plan files, and asks when genuinely ambiguous. Adding a forced AskUserQuestion before auto-detection would create unnecessary friction for users who provide a URL or branch context. Needs interactive judgment."
+    },
+    {
+      "source": "gstack",
+      "upstream_ref": "commit/a861c00 — v1.58.3.0 (PR #2047) — gbrowser anti-detection Layer C stealth",
+      "what": "Browser automation stealth improvements: applyStealth() Layer C (window.chrome.* restoration, Notification.permission alignment, per-install hardware values, toString proxy, automation artifact cleanup), buildGStackLaunchArgs, clean disconnect detection",
+      "why_deferred": "Entirely runtime browse binary code (stealth.ts, browser-manager.ts), not skill instruction content. Would require building/updating the browse binary, not a SKILL.md cherry-pick."
+    },
+    {
+      "source": "designpowers",
+      "upstream_ref": "PR #21 — improve/heuristic-evaluator-url-discovery",
+      "what": "URL Discovery Protocol for heuristic evaluator: extract hrefs from page source, try sitemap.xml, check robots.txt, never guess URLs from nav labels",
+      "why_deferred": "Changes agents/heuristic-evaluator.md (not a SKILL.md). Claudebert's design-review uses a browse binary for navigation which handles URL discovery differently. Conceptually useful but no clean cherry-pick target in existing skill files."
+    }
+  ]
+}
