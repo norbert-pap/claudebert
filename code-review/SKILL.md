@@ -148,6 +148,8 @@ A new team member can understand this code without the author explaining it.
 - Unnecessary complexity (over-engineering, premature abstraction)
 - Missing or stale comments/diagrams in modified code
 - Chesterton's Fence — understand why code exists before flagging it
+- **Is a new conditional bolted onto an unrelated flow?** That's a design smell, not a nit — push the logic into its own helper, state, or policy instead of tangling an existing path.
+- **Do repeated conditionals on the same shape appear?** They signal a missing model or dispatcher. A "temporary" branch is usually permanent debt.
 
 ### Axis 3: Architecture
 
@@ -158,6 +160,9 @@ The change fits the system's structure and doesn't create debt.
 - Abstraction level — does a new helper/class earn its existence, or is it premature?
 - API surface — does the change expand the public API unnecessarily?
 - DESIGN.md compliance — if `DESIGN.md` or `design-system.md` exists, check frontend changes against its design tokens, component patterns, and anti-patterns
+- **Does this refactor reduce complexity or just relocate it?** Count the concepts a reader must hold to follow the change. If a "cleaner" version leaves that count unchanged, it isn't cleaner — prefer the restructuring that makes whole branches, modes, or layers disappear over one that re-centralizes the same logic. Prefer deleting an abstraction to polishing it.
+- **Is feature-specific logic leaking into a shared or general-purpose module?** Keep logic in its owning layer, reuse the existing canonical helper instead of a near-duplicate, and don't normalize architectural drift.
+- **Are type boundaries explicit?** Question gratuitous `any`/`unknown`/optional/casts and silent fallbacks that paper over an unclear invariant — making the boundary explicit often makes the surrounding control flow simpler.
 
 ### Axis 4: Security
 
@@ -181,6 +186,23 @@ No unnecessary degradation introduced.
 - Bundle size impact (new large dependencies)
 
 Critical or High findings here trigger the Deep Performance Dive (Phase 5b).
+
+---
+
+## Structural Remedies
+
+When you flag a structural problem, propose the move — not just the problem. A review that only says "this is complex" leaves the author guessing. Reach for a named restructuring:
+
+- **Replace a chain of conditionals** with a typed model or an explicit dispatcher.
+- **Collapse duplicate branches** into a single clearer flow.
+- **Separate orchestration from business logic** so each reads on its own.
+- **Move feature-specific logic** out of a shared module into the package that owns the concept.
+- **Reuse the canonical helper** instead of a bespoke near-duplicate.
+- **Make a type boundary explicit** so downstream branching disappears.
+- **Delete a pass-through wrapper** that adds indirection without clarifying the API.
+- **Extract a helper, or split a large file** into focused modules.
+
+Prefer the remedy that removes moving pieces over one that spreads the same complexity around.
 
 ---
 
