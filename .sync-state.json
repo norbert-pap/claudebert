@@ -1,0 +1,59 @@
+{
+  "last_sync": "2026-06-29",
+  "sources_checked": 6,
+  "changes_applied": [
+    {
+      "source": "agent-skills",
+      "repo": "addyosmani/agent-skills",
+      "pr": 304,
+      "pr_url": "https://github.com/addyosmani/agent-skills/pull/304",
+      "target_skill": "code-review",
+      "description": "Structural depth additions: 2 new readability bullets (conditional smell), 3 new architecture bullets (complexity relocation, feature logic leakage, type boundaries), new Structural Remedies section with named restructuring moves"
+    }
+  ],
+  "changes_deferred": [
+    {
+      "source": "gstack",
+      "repo": "garrytan/gstack",
+      "pr": 2078,
+      "pr_url": "https://github.com/garrytan/gstack/pull/2078",
+      "reason": "gstack-internal first-run activation infrastructure — requires gstack-specific binaries (gstack-first-task-detect, gstack-telemetry-log) and ~/.gstack/ state directory. Not portable to claudebert.",
+      "skills_touched": ["browse", "design-review", "plan-ceo-review", "plan-eng-review", "qa", "review", "setup-browser-cookies"]
+    },
+    {
+      "source": "anthropic-skills",
+      "repo": "anthropics/skills",
+      "pr": 1363,
+      "description": "claude-api skill update: per-SDK doc split, code_execution_20260521, platform-availability, onboarding streamline. claude-api is not in claudebert's pipeline."
+    },
+    {
+      "source": "agent-skills",
+      "repo": "addyosmani/agent-skills",
+      "pr": 303,
+      "description": "spec-driven-development SKILL.md update. claudebert has no spec skill in pipeline.",
+      "pr_url": "https://github.com/addyosmani/agent-skills/pull/303"
+    },
+    {
+      "source": "agent-skills",
+      "repo": "addyosmani/agent-skills",
+      "pr": 307,
+      "description": "idea-refine SKILL.md update. Not in claudebert's pipeline.",
+      "pr_url": "https://github.com/addyosmani/agent-skills/pull/307"
+    },
+    {
+      "source": "awesome-agent-skills",
+      "repo": "VoltAgent/awesome-agent-skills",
+      "reason": "README/list updates only, no high-signal skill content with 50+ stars for claudebert's pipeline."
+    },
+    {
+      "source": "awesome-claude-code-toolkit",
+      "repo": "rohitg00/awesome-claude-code-toolkit",
+      "reason": "No commits in window."
+    },
+    {
+      "source": "designpowers",
+      "repo": "Owl-Listener/designpowers",
+      "reason": "Only a README update, no skill content changes."
+    }
+  ]
+}
